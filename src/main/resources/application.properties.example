@@ -1,0 +1,17 @@
+#Responsável por configurar o funcionamento do Spring Boot 
+
+# Nome da aplicação
+spring.application.name=NOME_DA_APLICACAO
+
+# Conexão com PostgreSQL
+spring.datasource.url=jdbc:postgresql://localhost:5432/SEU_BANCO
+spring.datasource.username=SEU_USUARIO
+spring.datasource.password=SUA_SENHA
+
+# Driver do PostgreSQL
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Configurações JPA
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
