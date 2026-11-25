@@ -2,7 +2,9 @@
 package com.sga.sistema.model;
 
 import jakarta.persistence.*;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDateTime;
 
 //Define a estrutura da Tabela usuarios dentro de uma Classe no java

@@ -3,26 +3,34 @@ package com.sga.sistema.service;
 import com.sga.sistema.model.Usuario;
 import com.sga.sistema.model.PerfilUsuario;
 import com.sga.sistema.repository.UsuarioRepository;
+import com.sga.sistema.dto.usuario.UsuarioAtualizacaoDTO;
+import com.sga.sistema.dto.usuario.UsuarioCadastroDTO;
+import com.sga.sistema.repository.RecuperacaoSenhaRepository;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
-import com.sga.sistema.dto.usuario.UsuarioAtualizacaoDTO;
-import com.sga.sistema.dto.usuario.UsuarioCadastroDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 
-//Executa a lógica do sistema
+//Executa as ações de usuário
 
 @Service
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final RecuperacaoSenhaRepository recuperacaoSenhaRepository;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+    public UsuarioService(
+            UsuarioRepository usuarioRepository,
+            PasswordEncoder passwordEncoder,
+            RecuperacaoSenhaRepository recuperacaoSenhaRepository) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.recuperacaoSenhaRepository = recuperacaoSenhaRepository;
     }
 
     public Usuario cadastrar(UsuarioCadastroDTO dados) {
@@ -94,10 +102,25 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
-    public void excluir(Long id) {
-
+    @Transactional
+    public void alterarSenha(Long id, String senhaAtual, String novaSenha) {
         Usuario usuario = buscarPorId(id);
 
+        if (!passwordEncoder.matches(senhaAtual, usuario.getSenha())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "A senha atual está incorreta");
+        }
+
+        usuario.setSenha(passwordEncoder.encode(novaSenha));
+        usuarioRepository.save(usuario);
+    }
+
+    @Transactional
+    public void excluir(Long id) {
+        Usuario usuario = buscarPorId(id);
+
+        recuperacaoSenhaRepository.deleteByUsuario_Id(id);
         usuarioRepository.delete(usuario);
     }
 }

@@ -1,10 +1,11 @@
 package com.sga.sistema.dto.usuario;
 
+import java.time.LocalDateTime;
+
+import com.sga.sistema.model.PerfilUsuario;
+
 // Responsável por transportar os dados do usuário nas respostas da API
 // Define quais informações podem ser disponibilizadas ao cliente
-
-import java.time.LocalDateTime;
-import com.sga.sistema.model.PerfilUsuario;
 
 public class UsuarioRespostaDTO {
 
