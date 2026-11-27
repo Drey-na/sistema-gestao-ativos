@@ -9,8 +9,8 @@ import com.sga.sistema.dto.auth.LoginDTO;
 import com.sga.sistema.dto.auth.LoginRespostaDTO;
 import com.sga.sistema.dto.auth.RedefinirSenhaDTO;
 import com.sga.sistema.dto.auth.SolicitarRecuperacaoSenhaDTO;
-import com.sga.sistema.service.AuthService;
-import com.sga.sistema.service.RecuperacaoSenhaService;
+import com.sga.sistema.service.usuario.AuthService;
+import com.sga.sistema.service.usuario.RecuperacaoSenhaService;
 
 import jakarta.validation.Valid;
 

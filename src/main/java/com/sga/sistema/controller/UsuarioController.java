@@ -4,9 +4,9 @@ package com.sga.sistema.controller;
 import com.sga.sistema.dto.usuario.UsuarioCadastroDTO;
 import com.sga.sistema.dto.usuario.UsuarioAtualizacaoDTO;
 import com.sga.sistema.dto.usuario.UsuarioRespostaDTO;
-import com.sga.sistema.model.PerfilUsuario;
-import com.sga.sistema.model.Usuario;
-import com.sga.sistema.service.UsuarioService;
+import com.sga.sistema.model.usuario.PerfilUsuario;
+import com.sga.sistema.model.usuario.Usuario;
+import com.sga.sistema.service.usuario.UsuarioService;
 import com.sga.sistema.dto.usuario.AlteracaoSenhaDTO;
 
 import org.springframework.data.domain.Page;
@@ -111,6 +111,6 @@ public class UsuarioController {
                 usuario.getNome(),
                 usuario.getEmail(),
                 usuario.getPerfil(),
-                usuario.getDataCriacao());
+                usuario.getCriadoEm());
     }
 }

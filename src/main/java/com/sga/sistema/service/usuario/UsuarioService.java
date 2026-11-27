@@ -1,10 +1,13 @@
-package com.sga.sistema.service;
+package com.sga.sistema.service.usuario;
 
-import com.sga.sistema.model.Usuario;
-import com.sga.sistema.model.PerfilUsuario;
+import com.sga.sistema.model.equipamento.Equipamento;
+import com.sga.sistema.model.equipamento.EstadoEquipamento;
+import com.sga.sistema.model.usuario.PerfilUsuario;
+import com.sga.sistema.model.usuario.Usuario;
 import com.sga.sistema.repository.UsuarioRepository;
 import com.sga.sistema.dto.usuario.UsuarioAtualizacaoDTO;
 import com.sga.sistema.dto.usuario.UsuarioCadastroDTO;
+import com.sga.sistema.repository.EquipamentoRepository;
 import com.sga.sistema.repository.RecuperacaoSenhaRepository;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,22 +18,27 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 //Executa as ações de usuário
 
 @Service
 public class UsuarioService {
-
+    
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final RecuperacaoSenhaRepository recuperacaoSenhaRepository;
+    private final EquipamentoRepository equipamentoRepository;
 
     public UsuarioService(
             UsuarioRepository usuarioRepository,
             PasswordEncoder passwordEncoder,
-            RecuperacaoSenhaRepository recuperacaoSenhaRepository) {
+            RecuperacaoSenhaRepository recuperacaoSenhaRepository,
+            EquipamentoRepository equipamentoRepository) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.recuperacaoSenhaRepository = recuperacaoSenhaRepository;
+        this.equipamentoRepository = equipamentoRepository;
     }
 
     public Usuario cadastrar(UsuarioCadastroDTO dados) {
@@ -119,6 +127,22 @@ public class UsuarioService {
     @Transactional
     public void excluir(Long id) {
         Usuario usuario = buscarPorId(id);
+
+        if (equipamentoRepository.existsByTecnicoResponsavel_Id(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Reatribua os equipamentos sob responsabilidade deste técnico antes de excluí-lo.");
+        }
+
+        List<Equipamento> equipamentos =
+                equipamentoRepository.findAllByUsuarioAtual_Id(id);
+
+        for (Equipamento equipamento : equipamentos) {
+            equipamento.setUsuarioAtual(null);
+            equipamento.setEstadoAtual(EstadoEquipamento.EM_ESTOQUE);
+        }
+
+        equipamentoRepository.saveAll(equipamentos);
 
         recuperacaoSenhaRepository.deleteByUsuario_Id(id);
         usuarioRepository.delete(usuario);

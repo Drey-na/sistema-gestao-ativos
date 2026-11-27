@@ -1,5 +1,5 @@
 
-package com.sga.sistema.model;
+package com.sga.sistema.model.usuario;
 
 import jakarta.persistence.*;
 
@@ -31,8 +31,8 @@ public class Usuario {
     @Column(nullable = false, length = 20)
     private PerfilUsuario perfil;
 
-    @Column(name = "data_criacao", nullable = false, updatable = false)
-    private LocalDateTime dataCriacao;
+    @Column(name = "criado_em", nullable = false, updatable = false)
+    private LocalDateTime criadoEm;
 
     public Long getId() {
         return id;
@@ -75,11 +75,11 @@ public class Usuario {
     }
 
     @PrePersist
-    protected void preDataCriacao() {
-        this.dataCriacao = LocalDateTime.now();
+    protected void preCriadoEm() {
+        this.criadoEm = LocalDateTime.now();
     }
 
-    public LocalDateTime getDataCriacao() {
-        return dataCriacao;
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
     }
 }

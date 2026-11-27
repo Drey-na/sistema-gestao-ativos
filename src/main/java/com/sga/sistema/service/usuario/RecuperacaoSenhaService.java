@@ -1,4 +1,4 @@
-package com.sga.sistema.service;
+package com.sga.sistema.service.usuario;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -13,8 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.sga.sistema.model.RecuperacaoSenha;
-import com.sga.sistema.model.Usuario;
+import com.sga.sistema.model.usuario.RecuperacaoSenha;
+import com.sga.sistema.model.usuario.Usuario;
 import com.sga.sistema.repository.RecuperacaoSenhaRepository;
 import com.sga.sistema.repository.UsuarioRepository;
 

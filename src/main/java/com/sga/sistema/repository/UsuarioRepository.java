@@ -1,7 +1,7 @@
 package com.sga.sistema.repository;
 
-import com.sga.sistema.model.PerfilUsuario;
-import com.sga.sistema.model.Usuario;
+import com.sga.sistema.model.usuario.PerfilUsuario;
+import com.sga.sistema.model.usuario.Usuario;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

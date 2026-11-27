@@ -1,11 +1,11 @@
-package com.sga.sistema.service;
+package com.sga.sistema.service.usuario;
 
 import java.time.Duration;
 import java.time.Instant;
 
 import com.sga.sistema.dto.auth.LoginDTO;
 import com.sga.sistema.dto.auth.LoginRespostaDTO;
-import com.sga.sistema.model.Usuario;
+import com.sga.sistema.model.usuario.Usuario;
 import com.sga.sistema.repository.UsuarioRepository;
 
 import org.springframework.http.HttpStatus;

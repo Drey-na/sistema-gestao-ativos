@@ -1,6 +1,6 @@
 package com.sga.sistema.dto.usuario;
 
-import com.sga.sistema.model.PerfilUsuario;
+import com.sga.sistema.model.usuario.PerfilUsuario;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

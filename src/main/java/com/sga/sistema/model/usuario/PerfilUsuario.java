@@ -1,4 +1,4 @@
-package com.sga.sistema.model;
+package com.sga.sistema.model.usuario;
 
 //Define os perfis possíveis de usuarios
 

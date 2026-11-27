@@ -2,7 +2,7 @@ package com.sga.sistema.dto.usuario;
 
 import java.time.LocalDateTime;
 
-import com.sga.sistema.model.PerfilUsuario;
+import com.sga.sistema.model.usuario.PerfilUsuario;
 
 // Responsável por transportar os dados do usuário nas respostas da API
 // Define quais informações podem ser disponibilizadas ao cliente
@@ -13,17 +13,17 @@ public class UsuarioRespostaDTO {
     private String nome;
     private String email;
     private PerfilUsuario perfil;
-    private LocalDateTime dataCriacao;
+    private LocalDateTime criadoEm;
 
     public UsuarioRespostaDTO() {
     }
 
-    public UsuarioRespostaDTO(Long id, String nome, String email, PerfilUsuario perfil, LocalDateTime dataCriacao) {
+    public UsuarioRespostaDTO(Long id, String nome, String email, PerfilUsuario perfil, LocalDateTime criadoEm) {
         this.id = id;
         this.nome = nome;
         this.email = email;
         this.perfil = perfil;
-        this.dataCriacao = dataCriacao;
+        this.criadoEm = criadoEm;
     }
 
     public Long getId() {
@@ -54,7 +54,7 @@ public class UsuarioRespostaDTO {
         return perfil;
     }
 
-    public LocalDateTime getDataCriacao() {
-        return dataCriacao;
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
     }
 }

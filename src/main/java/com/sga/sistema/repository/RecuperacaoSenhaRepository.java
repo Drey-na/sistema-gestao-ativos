@@ -6,7 +6,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.sga.sistema.model.RecuperacaoSenha;
+import com.sga.sistema.model.usuario.RecuperacaoSenha;
 
 // acessa os pedidos de recuperação no banco.
 

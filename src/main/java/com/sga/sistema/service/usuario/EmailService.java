@@ -1,4 +1,4 @@
-package com.sga.sistema.service;
+package com.sga.sistema.service.usuario;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
