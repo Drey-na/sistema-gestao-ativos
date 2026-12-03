@@ -23,6 +23,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByEmailAndIdNot(String email, Long id);
 
+    boolean existsByPerfil(PerfilUsuario perfil);
+
     @Query("""
         SELECT u FROM Usuario u
         WHERE LOWER(u.nome) LIKE LOWER(

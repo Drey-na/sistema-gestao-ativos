@@ -2,12 +2,15 @@ package com.sga.sistema.model.equipamento;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.envers.Audited;
+
 import com.sga.sistema.model.usuario.Usuario;
 
 import jakarta.persistence.*;
 
 // Representa um equipamento cadastrado e seu estado atual no sistema
 
+@Audited 
 @Entity
 @Table(
     name = "equipamentos",

@@ -4,11 +4,13 @@ package com.sga.sistema.model.usuario;
 import jakarta.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 import java.time.LocalDateTime;
 
 //Define a estrutura da Tabela usuarios dentro de uma Classe no java
 
+@Audited
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -23,6 +25,7 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    @NotAudited
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false, length = 255)
     private String senha;

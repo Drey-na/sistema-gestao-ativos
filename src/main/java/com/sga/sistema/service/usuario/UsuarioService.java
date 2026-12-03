@@ -30,7 +30,7 @@ public class UsuarioService {
     private final RecuperacaoSenhaRepository recuperacaoSenhaRepository;
     private final EquipamentoRepository equipamentoRepository;
 
-    public UsuarioService(
+        public UsuarioService(
             UsuarioRepository usuarioRepository,
             PasswordEncoder passwordEncoder,
             RecuperacaoSenhaRepository recuperacaoSenhaRepository,
