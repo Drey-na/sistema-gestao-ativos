@@ -1,111 +1,44 @@
-import { useState } from 'react'
-import api from './api'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Painel from './componentes/Painel'
+import Login from './telas/Login'
+import EsqueciSenha from './telas/EsqueciSenha'
+import RedefinirSenha from './telas/RedefinirSenha'
+import Dashboard from './telas/Dashboard'
+import RegistroUsuario from './telas/RegistroUsuario'
+import Perfil from './telas/Perfil'
+import Equipamentos from './telas/Equipamentos'
+import EquipamentoDetalhe from './telas/EquipamentoDetalhe'
+import RegistroEquipamento from './telas/RegistroEquipamento'
+import ListaMovimentacoes from './telas/ListaMovimentacoes'
+import MovimentacaoDetalhe from './telas/MovimentacaoDetalhe'
+import NovaSolicitacao from './telas/NovaSolicitacao'
 
-function App() {
-  const [email, setEmail] = useState('')
-  const [senha, setSenha] = useState('')
-  const [erro, setErro] = useState('')
-  const [carregando, setCarregando] = useState(false)
-  const [usuario, setUsuario] = useState(null) // NOVO: quem entrou (null = ninguém)
-
-  async function handleSubmit(event) {
-    event.preventDefault()
-    setErro('')
-    setCarregando(true)
-
-    try {
-      const resposta = await api.post('/auth/login', { email, senha })
-      setUsuario(resposta.data) // NOVO: guarda os dados que o backend devolveu
-    } catch (e) {
-      if (e.response) {
-        setErro('E-mail ou senha incorretos.')
-      } else {
-        setErro('Não foi possível conectar ao servidor.')
-      }
-    } finally {
-      setCarregando(false)
-    }
-  }
-
-  // NOVO: função do botão "Sair"
-  function handleSair() {
-    setUsuario(null)
-    setSenha('')
-  }
-
-  // NOVO: se alguém entrou, mostra a tela de boas-vindas
-  if (usuario) {
-    return (
-      <div className="pagina">
-        <header className="topo">
-          <h1>GESTÃO DE ATIVOS</h1>
-        </header>
-
-        <main className="conteudo">
-          <section className="formulario">
-            <h2>BEM-VINDO, {usuario.nome}!</h2>
-            <p className="subtitulo">{usuario.email}</p>
-            {usuario.perfil && <p className="subtitulo">Perfil: {usuario.perfil}</p>}
-
-            <button className="botao-entrar" onClick={handleSair}>SAIR</button>
-          </section>
-        </main>
-      </div>
-    )
-  }
-
-  // Se ninguém entrou, mostra a tela de login (igual antes)
+// Mapa do site: cada endereço (URL) abre uma tela
+export default function App() {
   return (
-    <div className="pagina">
-      <header className="topo">
-        <h1>GESTÃO DE ATIVOS</h1>
-        <button className="ajuda" type="button">?</button>
-      </header>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+        <Route path="/redefinir-senha" element={<RedefinirSenha />} />
 
-      <main className="conteudo">
-        <form className="formulario" onSubmit={handleSubmit}>
-          <h2>ENTRAR NO SISTEMA</h2>
-          <p className="subtitulo">Informe suas credenciais</p>
+        {/* Telas internas: ficam dentro do Painel (topo + menu lateral) */}
+        <Route element={<Painel />}>
+          <Route index element={<Dashboard />} />
+          <Route path="usuarios/novo" element={<RegistroUsuario />} />
+          <Route path="perfil" element={<Perfil />} />
+          <Route path="registro" element={<RegistroEquipamento />} />
+          <Route path="equipamentos" element={<Equipamentos />} />
+          <Route path="equipamentos/:id" element={<EquipamentoDetalhe />} />
+          <Route path="equipamentos/:id/editar" element={<RegistroEquipamento />} />
+          <Route path="movimentacoes" element={<ListaMovimentacoes modo="pendentes" />} />
+          <Route path="movimentacoes/:id" element={<MovimentacaoDetalhe />} />
+          <Route path="historico" element={<ListaMovimentacoes modo="historico" />} />
+          <Route path="solicitacao/nova" element={<NovaSolicitacao />} />
+        </Route>
 
-          <label htmlFor="email">E-mail</label>
-          <input
-            id="email"
-            type="email"
-            placeholder="digite seu e-mail"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <label htmlFor="senha">Senha</label>
-          <input
-            id="senha"
-            type="password"
-            placeholder="digite sua senha"
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-            required
-          />
-
-          <button className="botao-entrar" type="submit" disabled={carregando}>
-            {carregando ? 'ENTRANDO...' : 'ENTRAR'}
-          </button>
-
-          {erro && <p className="mensagem-erro">{erro}</p>}
-
-          <a className="link-esqueci" href="#">esqueci minha senha</a>
-        </form>
-
-        <section className="imagem">
-          <p>[ Imagem representativa ]</p>
-        </section>
-      </main>
-
-      <footer className="rodape">
-        <p>versionamento - última atualização - rodapé</p>
-      </footer>
-    </div>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App

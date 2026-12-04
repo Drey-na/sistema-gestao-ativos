@@ -161,3 +161,128 @@ body {
   opacity: 0.6;
   cursor: wait;
 }
+
+/* ===================== Painel (telas internas) ===================== */
+.link-perfil { font-size: 13px; color: #555; }
+
+.painel {
+  flex: 1;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  padding: 32px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.menu { width: 260px; display: flex; flex-direction: column; gap: 10px; }
+.menu h2 { font-size: 18px; font-weight: 800; margin: 24px 0 10px; }
+
+.menu-item {
+  display: block;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.menu-item strong { display: block; font-size: 14px; }
+.menu-item small { font-size: 12px; color: #999; }
+.menu-item.ativo { background: #141b2d; color: #fff; }
+.menu-item.ativo small { color: #b9c0d4; }
+.menu-item.desabilitado { opacity: 0.5; cursor: not-allowed; }
+
+.cartao {
+  flex: 1;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+.cartao h2 { font-size: 22px; font-weight: 800; }
+.cartao .subtitulo { margin-bottom: 4px; }
+
+.grade, .dados { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bloco { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px; }
+.bloco h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.bloco p { font-size: 13px; color: #666; margin-top: 4px; }
+
+/* Formulário dentro do cartão ocupa a largura toda */
+.formulario.largo { max-width: none; flex: none; padding-top: 0; }
+.formulario select {
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.botoes { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
+.botoes .botao-entrar { margin-top: 0; padding: 10px 20px; }
+.botao-claro {
+  padding: 10px 20px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mensagem-ok {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #e8f6ec;
+  color: #1a6b36;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.link-acao {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2457d6;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .painel { flex-direction: column; gap: 16px; padding: 16px; }
+  .menu { width: 100%; }
+  .grade, .dados { grid-template-columns: 1fr; }
+}
+
+/* ===================== Equipamentos ===================== */
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtros input, .filtros select {
+  flex: 1; min-width: 140px; padding: 9px 12px; font-size: 13px;
+  border: 1px solid #dcdcdc; border-radius: 6px; background: #fff;
+}
+.tabela { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabela th { text-align: left; font-size: 11px; letter-spacing: 0.04em; padding: 8px; background: #f3f6f9; }
+.tabela td { padding: 8px; border-bottom: 1px solid #eee; }
+.link-tabela { color: #2457d6; font-weight: 700; text-decoration: none; }
+.paginacao { display: flex; gap: 16px; justify-content: center; align-items: center; font-size: 13px; color: #888; }
+.paginacao .link-acao { margin: 0; color: #555; }
+.paginacao .link-acao:disabled { opacity: 0.4; cursor: default; }
+.linha-dado { display: flex; gap: 16px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+.linha-dado h3 { width: 140px; flex-shrink: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.linha-dado p { margin: 0; }
+.titulo-secao { font-size: 13px; font-weight: 800; margin-top: 8px; }
+
+/* ===================== Movimentações ===================== */
+.formulario textarea {
+  padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 6px;
+  font-size: 14px; background: #fff; font-family: inherit; resize: vertical;
+}
+.link-botao { display: inline-block; text-decoration: none; text-align: center; margin-top: 0; }
+.link-acao.inline { display: inline; margin: 0; }
