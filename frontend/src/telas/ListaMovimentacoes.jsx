@@ -6,13 +6,13 @@ import { TIPOS, formatarData } from '../rotulos'
 import { carregarNomes, nomeEquip, nomeUsr } from '../nomes'
 
 // modo="pendentes" -> Movimentações (técnico: todas / colaborador: as minhas pendentes)
-// modo="historico" -> Histórico (solicitações já decididas)
+// modo="historico" -> Meu Histórico (só colaborador; o técnico usa HistoricoGeral)
 export default function ListaMovimentacoes({ modo }) {
   const { id: meuId, nome: meuNome, perfil } = lerSessao()
   const tecnico = perfil === 'TECNICO'
   const historico = modo === 'historico'
 
-  const [status, setStatus] = useState(historico ? 'APROVADO' : 'PENDENTE')
+  const [status, setStatus] = useState('PENDENTE')
   const [pagina, setPagina] = useState(0)
   const [dados, setDados] = useState(null)
   const [nomes, setNomes] = useState({ equip: {}, usr: {} })
@@ -53,8 +53,8 @@ export default function ListaMovimentacoes({ modo }) {
       {tecnico && (
         <div className="filtros">
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPagina(0) }}>
-            {!historico && <option value="">Todos os status</option>}
-            {!historico && <option value="PENDENTE">Pendentes</option>}
+            <option value="">Todos os status</option>
+            <option value="PENDENTE">Pendentes</option>
             <option value="APROVADO">Aprovadas</option>
             <option value="REPROVADO">Reprovadas</option>
           </select>

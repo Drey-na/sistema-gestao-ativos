@@ -5,6 +5,7 @@ import { lerSessao } from '../sessao'
 const MENU_TECNICO = [
   { titulo: 'Registro', desc: 'Cadastrar um novo item', rota: '/registro' },
   { titulo: 'Cadastrar Usuário', desc: 'Cadastrar um novo usuário', rota: '/usuarios/novo' },
+  { titulo: 'Usuários', desc: 'Consultar e administrar usuários', rota: '/usuarios', end: true },
   { titulo: 'Equipamento', desc: 'Consultar e administrar cadastros', rota: '/equipamentos' },
   { titulo: 'Movimentações', desc: 'Analisar solicitações pendentes', rota: '/movimentacoes' },
   { titulo: 'Histórico', desc: 'Consultar registros e eventos', rota: '/historico' },
@@ -39,6 +40,7 @@ export default function Painel() {
               <NavLink
                 key={item.titulo}
                 to={item.rota}
+                end={item.end}
                 className={({ isActive }) => 'menu-item' + (isActive ? ' ativo' : '')}
               >
                 <strong>{item.titulo}</strong>

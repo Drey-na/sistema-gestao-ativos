@@ -12,6 +12,14 @@ import RegistroEquipamento from './telas/RegistroEquipamento'
 import ListaMovimentacoes from './telas/ListaMovimentacoes'
 import MovimentacaoDetalhe from './telas/MovimentacaoDetalhe'
 import NovaSolicitacao from './telas/NovaSolicitacao'
+import ListaUsuarios from './telas/ListaUsuarios'
+import HistoricoGeral from './telas/HistoricoGeral'
+import { lerSessao } from './sessao'
+
+// Histórico: o técnico vê o diário geral; o colaborador vê as próprias solicitações decididas
+function Historico() {
+  return lerSessao()?.perfil === 'TECNICO' ? <HistoricoGeral /> : <ListaMovimentacoes modo="historico" />
+}
 
 // Mapa do site: cada endereço (URL) abre uma tela
 export default function App() {
@@ -33,7 +41,8 @@ export default function App() {
           <Route path="equipamentos/:id/editar" element={<RegistroEquipamento />} />
           <Route path="movimentacoes" element={<ListaMovimentacoes modo="pendentes" />} />
           <Route path="movimentacoes/:id" element={<MovimentacaoDetalhe />} />
-          <Route path="historico" element={<ListaMovimentacoes modo="historico" />} />
+          <Route path="historico" element={<Historico />} />
+          <Route path="usuarios" element={<ListaUsuarios />} />
           <Route path="solicitacao/nova" element={<NovaSolicitacao />} />
         </Route>
 

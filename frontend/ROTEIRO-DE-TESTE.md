@@ -22,6 +22,8 @@ configurado (BOOTSTRAP_TECNICO_*), SMTP configurado (só para o teste 2).
 - [ ] Repetir o e-mail mostra "Este e-mail já está cadastrado."
 - [ ] [PERFIL] > ALTERAR SENHA com senha atual errada mostra erro
 
+- [ ] Usuários (aba do técnico): lista todos, filtra por nome/perfil, exclui um colaborador (o próprio técnico aparece como "(você)")
+
 ## 4. Equipamentos (como técnico)
 - [ ] Registro: criar um equipamento SEM usuário (fica EM ESTOQUE) e outro COM colaborador (EM USO)
 - [ ] Nº de série repetido mostra erro de duplicidade
@@ -39,7 +41,8 @@ Colaborador:
 Técnico:
 - [ ] Movimentações lista as pendentes; VER > APROVAR (estado do equipamento muda)
 - [ ] Outra pendente > REPROVAR com justificativa
-- [ ] Histórico mostra aprovadas/reprovadas
+- [ ] Movimentações: o filtro de status (pendentes/aprovadas/reprovadas) só afeta esta tela
+- [ ] Histórico (diferente de Movimentações): mostra cadastros, alterações, solicitações, aprovações e reprovações, com filtro por ação e busca
 - [ ] Colaborador vê o resultado em Meu Histórico
 
 ## 6. Permissões
