@@ -1,15 +1,78 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api'
+import Paginacao from '../componentes/Paginacao'
+import { descreverMudancas } from '../auditoria'
 import { ESTADOS, TIPOS, formatarData } from '../rotulos'
 
 const ACOES = ['CADASTRO', 'ALTERAÇÃO', 'SOLICITAÇÃO', 'APROVAÇÃO', 'REPROVAÇÃO']
 const POR_PAGINA = 15
 
-// Histórico Geral (técnico): um "diário" de TUDO que aconteceu no sistema.
-// O backend só tem auditoria por equipamento, então juntamos aqui:
-//  - cadastros e alterações de cada equipamento (auditoria)
-//  - solicitações, aprovações e reprovações (movimentações)
+// O backend só tem auditoria por equipamento, então buscamos as listas
+// e depois juntamos tudo em um único "diário" no front.
+async function buscarDados() {
+  const [eqs, us, movs] = await Promise.all(
+    ['/equipamentos', '/usuarios', '/movimentacoes'].map((url) => api.get(url, { params: { size: 100 } })),
+  )
+  const equipamentos = eqs.data.content
+  const auditorias = await Promise.all(
+    equipamentos.map((e) => api.get(`/auditoria/equipamentos/${e.id}`).then((r) => r.data).catch(() => [])),
+  )
+  return { equipamentos, usuarios: us.data.content, movimentacoes: movs.data.content, auditorias }
+}
+
+// Transforma os dados em uma lista de eventos, do mais novo para o mais antigo.
+// Cada evento sabe para onde o [VER] deve levar (`destino`).
+function montarEventos({ equipamentos, usuarios, movimentacoes, auditorias }) {
+  const nomesUsuarios = Object.fromEntries(usuarios.map((u) => [u.id, u.nome]))
+  const nomesEquipamentos = Object.fromEntries(equipamentos.map((e) => [e.id, `${e.tipo} ${e.numeroSerie ?? e.modelo}`]))
+  const nomeUsuario = (id) => (id ? (nomesUsuarios[id] ?? `Usuário #${id}`) : '—')
+  const nomeEquipamento = (id) => nomesEquipamentos[id] ?? `Equipamento #${id}`
+
+  const eventos = []
+
+  // Solicitações, aprovações e reprovações: [VER] abre a movimentação
+  movimentacoes.forEach((m) => {
+    const base = {
+      equipamentoId: m.equipamentoId,
+      equipamento: nomeEquipamento(m.equipamentoId),
+      detalhe: TIPOS[m.tipo],
+      destino: { to: `/historico/solicitacao/${m.id}`, state: { mov: m } },
+    }
+    eventos.push({ ...base, chave: `m${m.id}-s`, data: new Date(m.criadoEm), acao: 'SOLICITAÇÃO', usuario: nomeUsuario(m.solicitanteId) })
+    if (m.decididoEm) {
+      eventos.push({
+        ...base, chave: `m${m.id}-d`, data: new Date(m.decididoEm),
+        acao: m.statusAprovacao === 'APROVADO' ? 'APROVAÇÃO' : 'REPROVAÇÃO',
+        usuario: nomeUsuario(m.tecnicoAprovadorId),
+      })
+    }
+  })
+
+  // Cadastros e alterações: [VER] abre "o que mudou" (compara com a revisão anterior)
+  auditorias.forEach((revisoes) => {
+    revisoes.forEach((h, i) => {
+      const cadastro = h.tipoAlteracao === 'CRIACAO'
+      const mudancas = descreverMudancas(cadastro ? null : revisoes[i - 1], h, nomeUsuario)
+      const evento = {
+        acao: cadastro ? 'CADASTRO' : 'ALTERAÇÃO',
+        data: new Date(h.dataHora),
+        equipamentoId: h.equipamentoId,
+        equipamento: nomeEquipamento(h.equipamentoId),
+        usuario: nomeUsuario(h.alteradoPorId),
+      }
+      eventos.push({
+        ...evento,
+        chave: `e${h.equipamentoId}-${h.revisao}`,
+        detalhe: cadastro ? ESTADOS[h.estadoAtual] : mudancas.map((m) => m.campo).join(', ') || '—',
+        destino: { to: '/historico/alteracao', state: { evento, mudancas } },
+      })
+    })
+  })
+
+  return eventos.sort((a, b) => b.data - a.data)
+}
+
 export default function HistoricoGeral() {
   const [eventos, setEventos] = useState(null)
   const [acao, setAcao] = useState('')
@@ -19,52 +82,8 @@ export default function HistoricoGeral() {
 
   useEffect(() => {
     let ativo = true
-
-    async function montar() {
-      const [eqs, us, movs] = await Promise.all([
-        api.get('/equipamentos', { params: { size: 100 } }),
-        api.get('/usuarios', { params: { size: 100 } }),
-        api.get('/movimentacoes', { params: { size: 100 } }),
-      ])
-
-      const nomeUsuario = {}
-      us.data.content.forEach((u) => { nomeUsuario[u.id] = u.nome })
-      const nomeEquip = {}
-      eqs.data.content.forEach((e) => { nomeEquip[e.id] = `${e.tipo} ${e.numeroSerie ?? e.modelo}` })
-      const usr = (id) => (id ? (nomeUsuario[id] ?? `Usuário #${id}`) : '—')
-      const eq = (id) => nomeEquip[id] ?? `Equipamento #${id}`
-
-      const lista = []
-
-      movs.data.content.forEach((m) => {
-        const base = { equipamentoId: m.equipamentoId, equipamento: eq(m.equipamentoId), detalhe: TIPOS[m.tipo] }
-        lista.push({ ...base, chave: `m${m.id}-s`, data: new Date(m.criadoEm), acao: 'SOLICITAÇÃO', usuario: usr(m.solicitanteId) })
-        if (m.decididoEm) {
-          lista.push({
-            ...base, chave: `m${m.id}-d`, data: new Date(m.decididoEm),
-            acao: m.statusAprovacao === 'APROVADO' ? 'APROVAÇÃO' : 'REPROVAÇÃO',
-            usuario: usr(m.tecnicoAprovadorId),
-          })
-        }
-      })
-
-      const auditorias = await Promise.all(
-        eqs.data.content.map((e) => api.get(`/auditoria/equipamentos/${e.id}`).then((r) => r.data).catch(() => [])),
-      )
-      auditorias.flat().forEach((h) => {
-        lista.push({
-          chave: `e${h.equipamentoId}-${h.revisao}`, data: new Date(h.dataHora),
-          equipamentoId: h.equipamentoId, equipamento: eq(h.equipamentoId),
-          acao: h.tipoAlteracao === 'CRIACAO' ? 'CADASTRO' : 'ALTERAÇÃO',
-          usuario: usr(h.alteradoPorId), detalhe: ESTADOS[h.estadoAtual] ?? '—',
-        })
-      })
-
-      return lista.sort((a, b) => b.data - a.data)
-    }
-
-    montar()
-      .then((l) => ativo && setEventos(l))
+    buscarDados()
+      .then((dados) => ativo && setEventos(montarEventos(dados)))
       .catch(() => ativo && setErro('Não foi possível carregar o histórico.'))
     return () => { ativo = false }
   }, [])
@@ -73,7 +92,6 @@ export default function HistoricoGeral() {
   const filtrados = (eventos ?? []).filter((e) =>
     (!acao || e.acao === acao) &&
     (!texto || e.equipamento.toLowerCase().includes(texto) || e.usuario.toLowerCase().includes(texto)))
-  const totalPaginas = Math.max(Math.ceil(filtrados.length / POR_PAGINA), 1)
   const visiveis = filtrados.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA)
 
   return (
@@ -106,7 +124,7 @@ export default function HistoricoGeral() {
                 <td>{e.acao}</td>
                 <td>{e.usuario}</td>
                 <td>{e.detalhe}</td>
-                <td><Link className="link-tabela" to={`/equipamentos/${e.equipamentoId}`}>[VER]</Link></td>
+                <td><Link className="link-tabela" to={e.destino.to} state={e.destino.state}>[VER]</Link></td>
               </tr>
             ))}
             {visiveis.length === 0 && <tr><td colSpan={6}>Nenhum registro encontrado.</td></tr>}
@@ -114,13 +132,7 @@ export default function HistoricoGeral() {
         </table>
       )}
 
-      <div className="paginacao">
-        <button type="button" className="link-acao" disabled={pagina === 0}
-          onClick={() => setPagina(pagina - 1)}>[ &lt; ANTERIOR ]</button>
-        <span>página {pagina + 1} de {totalPaginas}</span>
-        <button type="button" className="link-acao" disabled={pagina + 1 >= totalPaginas}
-          onClick={() => setPagina(pagina + 1)}>[ PRÓXIMO &gt; ]</button>
-      </div>
+      <Paginacao pagina={pagina} totalPaginas={Math.ceil(filtrados.length / POR_PAGINA)} onMudar={setPagina} />
     </>
   )
 }

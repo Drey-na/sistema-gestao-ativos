@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import api from '../api'
+import LinhasDados from '../componentes/LinhasDados'
 import { lerSessao } from '../sessao'
 import { TIPOS, formatarData } from '../rotulos'
 
@@ -67,18 +68,16 @@ export default function NovaSolicitacao() {
       <>
         <h2>SOLICITAÇÃO ENVIADA</h2>
         <p className="subtitulo">Solicitação realizada com sucesso</p>
-        <div className="bloco">
-          {[
-            ['NÚMERO', criada.id],
-            ['EQUIPAMENTO', eq ? `${eq.tipo} ${eq.numeroSerie ?? ''}` : `#${criada.equipamentoId}`],
-            ['TIPO', TIPOS[criada.tipo]],
-            ['STATUS', criada.statusAprovacao],
-            ['DATA', formatarData(criada.criadoEm)],
-          ].map(([r, v]) => <div className="linha-dado" key={r}><h3>{r}</h3><p>{v}</p></div>)}
-        </div>
+        <LinhasDados linhas={[
+          ['NÚMERO', criada.id],
+          ['EQUIPAMENTO', eq ? `${eq.tipo} ${eq.numeroSerie ?? ''}` : `#${criada.equipamentoId}`],
+          ['TIPO', TIPOS[criada.tipo]],
+          ['STATUS', criada.statusAprovacao],
+          ['DATA', formatarData(criada.criadoEm)],
+        ]} />
         <div className="botoes">
-          <button type="button" className="botao-claro" onClick={() => { setCriada(null); mudarTipo('') }}>NOVA SOLICITAÇÃO</button>
-          <button type="button" className="botao-entrar" onClick={() => navigate('/movimentacoes')}>VER MINHAS MOVIMENTAÇÕES</button>
+          <button type="button" className="botao-secundario" onClick={() => { setCriada(null); mudarTipo('') }}>NOVA SOLICITAÇÃO</button>
+          <button type="button" className="botao-principal" onClick={() => navigate('/movimentacoes')}>VER MINHAS MOVIMENTAÇÕES</button>
         </div>
       </>
     )
@@ -127,8 +126,8 @@ export default function NovaSolicitacao() {
       {erro && <p className="mensagem-erro">{erro}</p>}
 
       <div className="botoes">
-        <button type="button" className="botao-claro" onClick={() => navigate('/')}>CANCELAR</button>
-        <button type="submit" className="botao-entrar" disabled={carregando || !tipo}>
+        <button type="button" className="botao-secundario" onClick={() => navigate('/')}>CANCELAR</button>
+        <button type="submit" className="botao-principal" disabled={carregando || !tipo}>
           {carregando ? 'ENVIANDO...' : 'ENVIAR SOLICITAÇÃO'}
         </button>
       </div>

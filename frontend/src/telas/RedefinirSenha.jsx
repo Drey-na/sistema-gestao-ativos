@@ -41,7 +41,7 @@ export default function RedefinirSenha() {
         <div className="formulario">
           <h2>SENHA REDEFINIDA</h2>
           <p className="mensagem-ok">Pronto! Agora você já pode entrar com a nova senha.</p>
-          <Link className="link-esqueci" to="/login">ir para o login</Link>
+          <Link className="link-form" to="/login">ir para o login</Link>
         </div>
       </LayoutAuth>
     )
@@ -65,13 +65,13 @@ export default function RedefinirSenha() {
         <input id="confirmar" type="password" placeholder="repita a nova senha"
           value={confirmar} onChange={(e) => setConfirmar(e.target.value)} required />
 
-        <button className="botao-entrar" type="submit" disabled={carregando}>
+        <button className="botao-principal" type="submit" disabled={carregando}>
           {carregando ? 'SALVANDO...' : 'REDEFINIR SENHA'}
         </button>
 
         {erro && <p className="mensagem-erro">{erro}</p>}
 
-        <Link className="link-esqueci" to="/login">voltar ao login</Link>
+        <Link className="link-form" to="/login">voltar ao login</Link>
       </form>
     </LayoutAuth>
   )

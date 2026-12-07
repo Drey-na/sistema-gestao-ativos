@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import api from '../api'
+import Paginacao from '../componentes/Paginacao'
 import { lerSessao } from '../sessao'
 import { formatarData } from '../rotulos'
 
@@ -75,17 +76,10 @@ export default function ListaUsuarios() {
         </tbody>
       </table>
 
-      <div className="paginacao">
-        <button type="button" className="link-acao" disabled={pagina === 0}
-          onClick={() => setPagina(pagina - 1)}>[ &lt; ANTERIOR ]</button>
-        <span>página {pagina + 1} de {Math.max(dados?.totalPages ?? 1, 1)}</span>
-        <button type="button" className="link-acao"
-          disabled={!dados || pagina + 1 >= dados.totalPages}
-          onClick={() => setPagina(pagina + 1)}>[ PRÓXIMO &gt; ]</button>
-      </div>
+      <Paginacao pagina={pagina} totalPaginas={dados?.totalPages ?? 0} onMudar={setPagina} />
 
       <div className="botoes">
-        <Link className="botao-entrar link-botao" to="/usuarios/novo">CADASTRAR USUÁRIO</Link>
+        <Link className="botao-principal link-botao" to="/usuarios/novo">CADASTRAR USUÁRIO</Link>
       </div>
     </>
   )

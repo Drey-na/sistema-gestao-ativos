@@ -45,7 +45,7 @@ export default function Dashboard() {
       )}
 
       <div className="botoes">
-        <Link className="botao-entrar link-botao" to={tecnico ? '/registro' : '/equipamentos'}>
+        <Link className="botao-principal link-botao" to={tecnico ? '/registro' : '/equipamentos'}>
           {tecnico ? 'ACESSAR REGISTRO' : 'VER EQUIPAMENTOS'}
         </Link>
       </div>

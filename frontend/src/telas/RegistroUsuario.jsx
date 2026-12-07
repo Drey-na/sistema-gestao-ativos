@@ -67,8 +67,8 @@ export default function RegistroUsuario() {
       {ok && <p className="mensagem-ok">{ok}</p>}
 
       <div className="botoes">
-        <button type="button" className="botao-claro" onClick={() => navigate('/')}>CANCELAR</button>
-        <button type="submit" className="botao-entrar" disabled={carregando}>
+        <button type="button" className="botao-secundario" onClick={() => navigate('/')}>CANCELAR</button>
+        <button type="submit" className="botao-principal" disabled={carregando}>
           {carregando ? 'SALVANDO...' : 'SALVAR'}
         </button>
       </div>

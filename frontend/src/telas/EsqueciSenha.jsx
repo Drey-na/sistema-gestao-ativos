@@ -34,7 +34,7 @@ export default function EsqueciSenha() {
         <input id="email" type="email" placeholder="digite seu e-mail"
           value={email} onChange={(e) => setEmail(e.target.value)} required />
 
-        <button className="botao-entrar" type="submit" disabled={carregando}>
+        <button className="botao-principal" type="submit" disabled={carregando}>
           {carregando ? 'ENVIANDO...' : 'ENVIAR CÓDIGO'}
         </button>
 
@@ -45,8 +45,8 @@ export default function EsqueciSenha() {
           </p>
         )}
 
-        <Link className="link-esqueci" to="/redefinir-senha">já tenho o código</Link>
-        <Link className="link-esqueci" to="/login">voltar ao login</Link>
+        <Link className="link-form" to="/redefinir-senha">já tenho o código</Link>
+        <Link className="link-form" to="/login">voltar ao login</Link>
       </form>
     </LayoutAuth>
   )

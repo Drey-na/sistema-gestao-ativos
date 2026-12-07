@@ -38,7 +38,7 @@ export default function Perfil() {
     <>
       <h2>MEU PERFIL</h2>
 
-      <div className="dados">
+      <div className="grade">
         <div className="bloco"><h3>NOME</h3><p>{sessao.nome}</p></div>
         <div className="bloco"><h3>E-MAIL</h3><p>{sessao.email}</p></div>
       </div>
@@ -59,8 +59,8 @@ export default function Perfil() {
             <input id="novaSenha" type="password" placeholder="mínimo 6 caracteres" value={novaSenha}
               onChange={(e) => setNovaSenha(e.target.value)} minLength={6} required />
             <div className="botoes">
-              <button type="button" className="botao-claro" onClick={() => setAlterando(false)}>CANCELAR</button>
-              <button type="submit" className="botao-entrar">SALVAR</button>
+              <button type="button" className="botao-secundario" onClick={() => setAlterando(false)}>CANCELAR</button>
+              <button type="submit" className="botao-principal">SALVAR</button>
             </div>
           </form>
         )}
@@ -69,7 +69,7 @@ export default function Perfil() {
       </div>
 
       <div className="botoes">
-        <button type="button" className="botao-entrar" onClick={handleSair}>SAIR</button>
+        <button type="button" className="botao-principal" onClick={handleSair}>SAIR</button>
       </div>
     </>
   )

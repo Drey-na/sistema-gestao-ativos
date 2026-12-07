@@ -82,14 +82,14 @@ export default function RegistroEquipamento() {
       <>
         <h2>CADASTRO REALIZADO</h2>
         <p className="subtitulo">Equipamento cadastrado com sucesso!</p>
-        <div className="dados">
+        <div className="grade">
           <div className="bloco"><h3>TIPO</h3><p>{criado.tipo}</p></div>
           <div className="bloco"><h3>Nº DE SÉRIE</h3><p>{criado.numeroSerie ?? '—'}</p></div>
         </div>
         <div className="bloco"><h3>ESTADO</h3><p>{ESTADOS[criado.estadoAtual]}</p></div>
         <div className="botoes">
-          <button type="button" className="botao-claro" onClick={() => navigate(`/equipamentos/${criado.id}`)}>VER EQUIPAMENTO</button>
-          <button type="button" className="botao-entrar" onClick={novoCadastro}>NOVO CADASTRO</button>
+          <button type="button" className="botao-secundario" onClick={() => navigate(`/equipamentos/${criado.id}`)}>VER EQUIPAMENTO</button>
+          <button type="button" className="botao-principal" onClick={novoCadastro}>NOVO CADASTRO</button>
         </div>
       </>
     )
@@ -141,8 +141,8 @@ export default function RegistroEquipamento() {
       {erro && <p className="mensagem-erro">{erro}</p>}
 
       <div className="botoes">
-        <button type="button" className="botao-claro" onClick={() => navigate(edicao ? `/equipamentos/${id}` : '/')}>CANCELAR</button>
-        <button type="submit" className="botao-entrar" disabled={carregando}>
+        <button type="button" className="botao-secundario" onClick={() => navigate(edicao ? `/equipamentos/${id}` : '/')}>CANCELAR</button>
+        <button type="submit" className="botao-principal" disabled={carregando}>
           {carregando ? 'SALVANDO...' : 'SALVAR'}
         </button>
       </div>

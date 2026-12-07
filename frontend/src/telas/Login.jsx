@@ -50,13 +50,13 @@ export default function Login() {
         <input id="senha" type="password" placeholder="digite sua senha"
           value={senha} onChange={(e) => setSenha(e.target.value)} required />
 
-        <button className="botao-entrar" type="submit" disabled={carregando}>
+        <button className="botao-principal" type="submit" disabled={carregando}>
           {carregando ? 'ENTRANDO...' : 'ENTRAR'}
         </button>
 
         {erro && <p className="mensagem-erro">{erro}</p>}
 
-        <Link className="link-esqueci" to="/esqueci-senha">esqueci minha senha</Link>
+        <Link className="link-form" to="/esqueci-senha">esqueci minha senha</Link>
       </form>
     </LayoutAuth>
   )

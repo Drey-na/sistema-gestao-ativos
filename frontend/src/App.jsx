@@ -14,6 +14,7 @@ import MovimentacaoDetalhe from './telas/MovimentacaoDetalhe'
 import NovaSolicitacao from './telas/NovaSolicitacao'
 import ListaUsuarios from './telas/ListaUsuarios'
 import HistoricoGeral from './telas/HistoricoGeral'
+import AlteracaoDetalhe from './telas/AlteracaoDetalhe'
 import { lerSessao } from './sessao'
 
 // Histórico: o técnico vê o diário geral; o colaborador vê as próprias solicitações decididas
@@ -42,6 +43,8 @@ export default function App() {
           <Route path="movimentacoes" element={<ListaMovimentacoes modo="pendentes" />} />
           <Route path="movimentacoes/:id" element={<MovimentacaoDetalhe />} />
           <Route path="historico" element={<Historico />} />
+          <Route path="historico/solicitacao/:id" element={<MovimentacaoDetalhe />} />
+          <Route path="historico/alteracao" element={<AlteracaoDetalhe />} />
           <Route path="usuarios" element={<ListaUsuarios />} />
           <Route path="solicitacao/nova" element={<NovaSolicitacao />} />
         </Route>

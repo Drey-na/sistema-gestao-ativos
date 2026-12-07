@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import api from '../api'
+import LinhasDados from '../componentes/LinhasDados'
 import { lerSessao } from '../sessao'
 import { ESTADOS, TIPOS, formatarData } from '../rotulos'
 import { carregarNomes, nomeEquip, nomeUsr } from '../nomes'
@@ -64,19 +65,16 @@ export default function MovimentacaoDetalhe() {
     <>
       <h2>{titulo}</h2>
 
-      <div className="bloco">
-        {linhas.map(([rotulo, valor]) => (
-          <div className="linha-dado" key={rotulo}><h3>{rotulo}</h3><p>{valor}</p></div>
-        ))}
+      <LinhasDados linhas={linhas}>
         {tecnico && <Link className="link-tabela" to={`/equipamentos/${mov.equipamentoId}`}>[VER EQUIPAMENTO]</Link>}
-      </div>
+      </LinhasDados>
 
       {erro && <p className="mensagem-erro">{erro}</p>}
 
       {tecnico && mov.statusAprovacao === 'PENDENTE' && !reprovando && (
         <div className="botoes">
-          <button type="button" className="botao-claro" disabled={carregando} onClick={() => setReprovando(true)}>REPROVAR</button>
-          <button type="button" className="botao-entrar" disabled={carregando} onClick={() => decidir('aprovar')}>APROVAR</button>
+          <button type="button" className="botao-secundario" disabled={carregando} onClick={() => setReprovando(true)}>REPROVAR</button>
+          <button type="button" className="botao-principal" disabled={carregando} onClick={() => decidir('aprovar')}>APROVAR</button>
         </div>
       )}
 
@@ -86,14 +84,14 @@ export default function MovimentacaoDetalhe() {
           <textarea id="motivo" rows={3} maxLength={500} value={motivo}
             onChange={(e) => setMotivo(e.target.value)} required />
           <div className="botoes">
-            <button type="button" className="botao-claro" onClick={() => setReprovando(false)}>CANCELAR</button>
-            <button type="submit" className="botao-entrar" disabled={carregando}>CONFIRMAR REPROVAÇÃO</button>
+            <button type="button" className="botao-secundario" onClick={() => setReprovando(false)}>CANCELAR</button>
+            <button type="submit" className="botao-principal" disabled={carregando}>CONFIRMAR REPROVAÇÃO</button>
           </div>
         </form>
       )}
 
       <div className="botoes">
-        <button type="button" className="botao-claro" onClick={() => navigate(-1)}>VOLTAR</button>
+        <button type="button" className="botao-secundario" onClick={() => navigate(-1)}>VOLTAR</button>
       </div>
     </>
   )
