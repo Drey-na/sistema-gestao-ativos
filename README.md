@@ -159,8 +159,3 @@ Mantenha dois terminais abertos:
 
 1. Na raiz do projeto, execute o backend com `.\mvnw.cmd clean spring-boot:run`.
 2. Na pasta `frontend`, execute `npm run dev`.
-
-Acesse o endereço informado pelo Vite e entre com um usuário cadastrado. Após o login, as requisições autenticadas usam o token JWT.
-- O banco precisa existir antes de iniciar a aplicação.
-- Não versione `node_modules`, arquivos locais de configuração ou credenciais.
-- A geração de documentos PDF não faz parte do escopo implementado.
