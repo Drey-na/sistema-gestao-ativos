@@ -78,7 +78,7 @@ public class RecuperacaoSenhaService {
     }
 
     private String gerarCodigo() {
-        byte[] bytes = new byte[32];
+        byte[] bytes = new byte[16];
         GERADOR_ALEATORIO.nextBytes(bytes);
 
         return Base64.getUrlEncoder()

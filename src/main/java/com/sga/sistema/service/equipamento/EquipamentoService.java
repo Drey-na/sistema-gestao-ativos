@@ -286,4 +286,14 @@ public class EquipamentoService {
         equipamentoRepository.delete(equipamento);
     }
 
+    @Transactional
+    public EquipamentoRespostaDTO liberar(Long equipamentoId) {
+        Equipamento equipamento = buscarEquipamento(equipamentoId);
+
+        equipamento.setUsuarioAtual(null);
+        equipamento.setEstadoAtual(EstadoEquipamento.EM_ESTOQUE);
+
+        return converterParaResposta(equipamentoRepository.save(equipamento));
+    }
+
 }

@@ -118,6 +118,12 @@ public class EquipamentoController {
     }
 
     @PreAuthorize("hasRole('TECNICO')")
+    @PutMapping("/{id}/liberar")
+    public EquipamentoRespostaDTO liberar(@PathVariable Long id) {
+        return equipamentoService.liberar(id);
+    }
+
+    @PreAuthorize("hasRole('TECNICO')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         equipamentoService.excluir(id);
